@@ -38,7 +38,7 @@ export default class LiquidGlassify<HTML_ELEMENT_TYPE extends HTMLElement = HTML
 	private static readonly defaultOptions: Required<Options> = {
 		width: 0, height: 0, cornerRadius: 0,
 		darknessBlur: 5, distortion: 40, lightnessBlur: 15, centerSize: 15, iridescence: 80, postBlur: 15,
-		outsetBoxShadow: '', tintColor: '#ffffff', tintOpacity: 65,
+		outsetBoxShadow: '', tintColor: '#ffffff', tintOpacity: 65, alwaysUseFallbackEffect: false,
 	};
 
 	/** @internal The target HTML element receiving the glass effect */
@@ -170,7 +170,7 @@ export default class LiquidGlassify<HTML_ELEMENT_TYPE extends HTMLElement = HTML
 
 		this.setElementStyle(_options);
 
-		if (LiquidGlassify.isLiquidGlassSupported) {
+		if (!options.alwaysUseFallbackEffect && LiquidGlassify.isLiquidGlassSupported) {
 			// the liquid glass feature only works on Chromium-based desktop browsers
 			!this.svg && this.appendSvg();
 
@@ -425,4 +425,9 @@ type Options = {
 	 * @defaultValue `65`
 	 */
 	tintOpacity?: number;
+	/**
+	 * Force using fallback effect.
+	 * @defaultValue `false`
+	 */
+	alwaysUseFallbackEffect?: boolean;
 };

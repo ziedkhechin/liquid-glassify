@@ -1,6 +1,6 @@
 {
 	"name": "liquid-glassify",
-	"version": "1.2.2",
+	"version": "1.2.3",
 	"type": "module",
 	"author": "Zied Khechine",
 	"description": "A high-performance liquid glass backdrop filter library.",
